@@ -1152,7 +1152,7 @@ def update_now() -> Any:
     plugin_id: str | None = None
     try:
         parsed, parse_error = parse_plugin_update_now_request(
-            _plugin_form_data(),
+            _plugin_form_data(include_form_for_files=True),
             async_header=request.headers.get("X-Async", ""),
             async_query=request.args.get("async", ""),
         )
@@ -1270,7 +1270,9 @@ def save_plugin_settings() -> Any:
     htmx = _is_htmx_request()
 
     try:
-        parsed, parse_error = parse_plugin_settings_form_request(_plugin_form_data())
+        parsed, parse_error = parse_plugin_settings_form_request(
+            _plugin_form_data(include_form_for_files=True)
+        )
         if parse_error is not None:
             if htmx:
                 return _render_plugin_form_error(

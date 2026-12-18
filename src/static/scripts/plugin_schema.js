@@ -544,7 +544,8 @@
     const hiddenContainer = widget.querySelector("#hiddenFileInputs");
     if (!fileInput || !fileNames || !hiddenContainer) return;
 
-    const uploadedFiles = globalThis.__INKYPI_UPLOADED_FILES__ || (globalThis.__INKYPI_UPLOADED_FILES__ = {});
+    // Must be the same object plugin_form.js reads (globalThis.uploadedFiles).
+    const uploadedFiles = globalThis.uploadedFiles || (globalThis.uploadedFiles = {});
     if (!uploadedFiles["imageFiles[]"]) uploadedFiles["imageFiles[]"] = [];
 
     const renderFile = (id, fileName, removeHandler) => {

@@ -21,7 +21,7 @@ command -v debugfs >/dev/null 2>&1 || {
     echo "ERROR: debugfs not found (package e2fsprogs)" >&2; exit 2; }
 
 WORK=""
-# shellcheck disable=SC2317 # only invoked indirectly via `trap ... EXIT` below
+# shellcheck disable=SC2317,SC2329 # only invoked indirectly via `trap ... EXIT` below
 cleanup() { [ -n "${WORK}" ] && rm -rf "${WORK}"; }
 trap cleanup EXIT
 

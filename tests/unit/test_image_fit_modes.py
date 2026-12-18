@@ -159,15 +159,16 @@ class TestUploadRenderRespectsFitMode:
         result = self._render({"padImage": "true"}, (400, 400))
         assert result.size == LANDSCAPE
 
-    def test_legacy_pad_false_still_returns_the_source(self) -> None:
-        """Cover previously left the loader to resize; behaviour is unchanged."""
+    def test_legacy_pad_false_scales_to_the_display(self) -> None:
+        """Cover crops and scales to the display; the refresh task rejects any
+        other output size, so the source must never be returned as-is."""
         result = self._render({"padImage": "false"}, (400, 400))
-        assert result.size == (400, 400)
+        assert result.size == LANDSCAPE
 
     def test_auto_pads_a_portrait_image_on_a_landscape_display(self) -> None:
         result = self._render({"fitMode": "auto"}, (300, 900))
         assert result.size == LANDSCAPE
 
-    def test_auto_leaves_a_landscape_image_to_the_cover_path(self) -> None:
+    def test_auto_crops_a_landscape_image_to_the_display(self) -> None:
         result = self._render({"fitMode": "auto"}, (1600, 900))
-        assert result.size == (1600, 900)
+        assert result.size == LANDSCAPE
