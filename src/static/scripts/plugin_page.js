@@ -26,6 +26,16 @@
     const uploadedFiles = (globalThis.uploadedFiles = globalThis.uploadedFiles || {});
     let actionInFlight = false;
     let workflowMode = "configure";
+    // Save settings is an HTMX request, which only sends form fields. Attach
+    // the files picked in the upload widget so they are persisted too.
+    document.body.addEventListener("htmx:configRequest", (evt) => {
+      if (evt.detail?.elt?.id !== "savePluginSettingsBtn") return;
+      const formData = evt.detail.formData;
+      if (!formData) return;
+      Object.keys(uploadedFiles).forEach((key) => {
+        (uploadedFiles[key] || []).forEach((f) => formData.append(key, f));
+      });
+    });
     const {
       saveLastProgressSnapshot,
       showLastProgress,

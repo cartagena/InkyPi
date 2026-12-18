@@ -533,3 +533,19 @@ def test_image_upload_draft_page_preselects_blur_radio(client: FlaskClient) -> N
     assert re.search(
         r'value="blur"', checked_radios[0]
     ), "the pre-checked backgroundOption radio must be 'blur' (JTN-632)"
+
+
+def test_image_upload_cover_mode_scales_to_display_size(
+    tmp_path: Any, device_config_dev: Any
+) -> None:
+    """Cover/auto mode must output exactly the display size, not the source size."""
+    from plugins.image_upload.image_upload import ImageUpload
+
+    src = tmp_path / "big.png"
+    Image.new("RGB", (2048, 1536), "white").save(src)
+    w, h = device_config_dev.get_resolution()
+    for settings in ({"fitMode": "cover"}, {}):
+        img = ImageUpload({"id": "image_upload"}).generate_image(
+            {"imageFiles[]": [str(src)], **settings}, device_config_dev
+        )
+        assert img.size == (w, h)

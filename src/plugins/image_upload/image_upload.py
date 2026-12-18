@@ -170,7 +170,9 @@ class ImageUpload(BasePlugin):
                 color=background_color,
                 method=Image.Resampling.LANCZOS,
             )
-        return image
+        # Cover: crop to the display's aspect ratio and scale to exactly the
+        # display size. The refresh task rejects any other output size.
+        return ImageOps.fit(image, dimensions, method=Image.Resampling.LANCZOS)
 
     def cleanup(self, settings: Mapping[str, object]) -> None:
         """Delete all uploaded image files associated with this plugin instance."""
